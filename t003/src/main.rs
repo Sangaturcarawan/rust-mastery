@@ -3,3 +3,5 @@ fn main() {
 
     println!("{}", x);
 }
+
+// Book mark: 7. What happens inside the compiler?
