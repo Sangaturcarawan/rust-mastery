@@ -1,0 +1,68 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn main() -> () {
+    let mut _0: ();
+    let mut _2: i32;
+    let mut _3: i32;
+    let mut _4: (i32, bool);
+    let _5: ();
+    let mut _6: std::fmt::Arguments<'_>;
+    let mut _8: &i32;
+    let mut _10: core::fmt::rt::Argument<'_>;
+    let mut _11: &[u8; 4];
+    let _12: &[core::fmt::rt::Argument<'_>; 1];
+    let mut _13: &i32;
+    scope 1 {
+        debug x => const 10_i32;
+        scope 2 {
+            debug y => const 20_i32;
+            let _1: i32;
+            scope 3 {
+                debug z => _1;
+                let _7: (&i32,);
+                scope 4 {
+                    debug args => _7;
+                    let _9: [core::fmt::rt::Argument<'_>; 1];
+                    scope 5 {
+                        debug args => _9;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        _2 = const 10_i32;
+        _3 = const 20_i32;
+        _4 = AddWithOverflow(copy _2, copy _3);
+        assert(!move (_4.1: bool), "attempt to compute `{} + {}`, which would overflow", move _2, move _3) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _1 = move (_4.0: i32);
+        _8 = &_1;
+        _7 = (move _8,);
+        _13 = no_retag copy (_7.0: &i32);
+        _10 = core::fmt::rt::Argument::<'_>::new_display::<i32>(copy _13) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        _9 = [move _10];
+        _11 = const b"\xc0\x01\n\x00";
+        _12 = &_9;
+        _6 = Arguments::<'_>::new::<4, 1>(move _11, copy _12) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        _5 = std::io::_print(move _6) -> [return: bb4, unwind continue];
+    }
+
+    bb4: {
+        return;
+    }
+}
+
+alloc1 (size: 4, align: 1) {
+    c0 01 0a 00                                     │ ....
+}
