@@ -1,18 +1,25 @@
-use std::hint::black_box;
-use std::time::Instant;
-
 fn main() {
-    let start = Instant::now();
+    let mut x: u8 = 255;
+    x += 2;
 
-    let mut total: u64 = 0;
-
-    for i in 0..10_000_000u64 {
-        total += black_box(i % 97);
-    }
-
-    println!("Total: {}", total);
-    println!("Elapsed: {:?}", start.elapsed());
+    println!("{}", x);
 }
+
+// use std::hint::black_box;
+// use std::time::Instant;
+
+// fn main() {
+//     let start = Instant::now();
+
+//     let mut total: u64 = 0;
+
+//     for i in 0..10_000_000u64 {
+//         total += black_box(i % 97);
+//     }
+
+//     println!("Total: {}", total);
+//     println!("Elapsed: {:?}", start.elapsed());
+// }
 
 // bookmark Experiment 4 — Executable size
 
